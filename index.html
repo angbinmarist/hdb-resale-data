@@ -4,190 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Resale Price Simple Explorer</title>
+<title>HDB Resale Price Explorer</title>
 <style>
-  #hdb-rps {
+  #hdb-rpe {
     color-scheme: light only;
     --bg: #f6f7f9; --card: #fcfcfb; --ink: #1d2433; --muted: #6b7385;
     --line: #e3e6ec; --grid: #eceef2; --accent: #c8102e; --accent-soft: #fdecef;
     --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #6250d6; --s7: #008300;
   }
-  #hdb-rps, #hdb-rps * { box-sizing: border-box; }
-  #hdb-rps { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
-  #hdb-rps header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 24px; }
-  #hdb-rps header h1 { margin: 0 0 4px; font-size: 22px; }
-  #hdb-rps header p { margin: 0; color: var(--muted); font-size: 14px; }
-  #hdb-rps main { max-width: 1000px; margin: 0 auto; padding: 24px; }
-  #hdb-rps .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  #hdb-rps .controls label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 6px; }
-  #hdb-rps select { font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 200px; background: #fff; color: var(--ink); }
-  #hdb-rps button { font-size: 14px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
-  #hdb-rps button:hover { border-color: var(--accent); color: var(--accent); }
-  #hdb-rps #rps-status { margin: 16px 0; font-size: 14px; color: var(--muted); }
-  #hdb-rps .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
-  #hdb-rps .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  #hdb-rps .tile .k { font-size: 13px; color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: 6px; }
-  #hdb-rps .tile .v { font-size: 17px; font-weight: 600; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  #hdb-rps .tile .s { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  #hdb-rps .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+  #hdb-rpe, #hdb-rpe * { box-sizing: border-box; }
+  #hdb-rpe { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  #hdb-rpe header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 24px; }
+  #hdb-rpe header h1 { margin: 0 0 4px; font-size: 22px; }
+  #hdb-rpe header p { margin: 0; color: var(--muted); font-size: 14px; }
+  #hdb-rpe main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+  #hdb-rpe .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  #hdb-rpe .controls label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 6px; }
+  #hdb-rpe select { font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 200px; background: #fff; color: var(--ink); }
+  #hdb-rpe button { font-size: 14px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  #hdb-rpe button:hover { border-color: var(--accent); color: var(--accent); }
+  #hdb-rpe #rpe-status { margin: 16px 0; font-size: 14px; color: var(--muted); }
+  #hdb-rpe .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+  #hdb-rpe .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  #hdb-rpe .tile .k { font-size: 13px; color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  #hdb-rpe .tile .v { font-size: 17px; font-weight: 600; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  #hdb-rpe .tile .s { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  #hdb-rpe .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
 
-  #hdb-rps .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 16px 0; }
-  #hdb-rps .chart-card h2 { margin: 0 0 2px; font-size: 16px; }
-  #hdb-rps .chart-card .sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-  #hdb-rps .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-  #hdb-rps .view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 10px; }
-  #hdb-rps .view-toggle button { border: 0; border-radius: 0; padding: 6px 12px; font-size: 13px; background: #fff; color: var(--ink); margin: 0; }
-  #hdb-rps .view-toggle button + button { border-left: 1px solid var(--line); }
-  #hdb-rps .view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  #hdb-rps .view-toggle button:hover { color: var(--accent); }
-  #hdb-rps .view-toggle button[aria-pressed="true"]:hover { color: #fff; }
-  #hdb-rps .legend button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 13px; border-radius: 999px; }
-  #hdb-rps .legend button.off { opacity: .4; }
-  #hdb-rps .legend button.off .swatch { background: transparent !important; outline: 1.5px solid var(--muted); }
-  #hdb-rps .chart-wrap { position: relative; }
-  #hdb-rps svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-  #hdb-rps svg.chart text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-  #hdb-rps svg.chart .lbl { fill: var(--ink); font-weight: 600; }
-  #hdb-rps .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.08); white-space: nowrap; display: none; z-index: 2; }
-  #hdb-rps .tip b { display: block; margin-bottom: 4px; }
-  #hdb-rps .tip .row { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-  #hdb-rps .tip .row span:last-child { margin-left: auto; padding-left: 12px; }
+  #hdb-rpe .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 16px 0; }
+  #hdb-rpe .chart-card h2 { margin: 0 0 2px; font-size: 16px; }
+  #hdb-rpe .chart-card .sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  #hdb-rpe .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  #hdb-rpe .view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 10px; }
+  #hdb-rpe .view-toggle button { border: 0; border-radius: 0; padding: 6px 12px; font-size: 13px; background: #fff; color: var(--ink); margin: 0; }
+  #hdb-rpe .view-toggle button + button { border-left: 1px solid var(--line); }
+  #hdb-rpe .view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  #hdb-rpe .view-toggle button:hover { color: var(--accent); }
+  #hdb-rpe .view-toggle button[aria-pressed="true"]:hover { color: #fff; }
+  #hdb-rpe .legend button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 13px; border-radius: 999px; }
+  #hdb-rpe .legend button.off { opacity: .4; }
+  #hdb-rpe .legend button.off .swatch { background: transparent !important; outline: 1.5px solid var(--muted); }
+  #hdb-rpe .chart-wrap { position: relative; }
+  #hdb-rpe svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  #hdb-rpe svg.chart text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  #hdb-rpe svg.chart .lbl { fill: var(--ink); font-weight: 600; }
+  #hdb-rpe .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.08); white-space: nowrap; display: none; z-index: 2; }
+  #hdb-rpe .tip b { display: block; margin-bottom: 4px; }
+  #hdb-rpe .tip .row { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  #hdb-rpe .tip .row span:last-child { margin-left: auto; padding-left: 12px; }
 
-  #hdb-rps .year { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
-  #hdb-rps .year h3 { margin: 0; padding: 10px 16px; font-size: 15px; background: var(--accent-soft); color: var(--accent); }
-  #hdb-rps table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  #hdb-rps th, #hdb-rps td { text-align: left; padding: 9px 16px; border-top: 1px solid var(--line); }
-  #hdb-rps th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; border-top: none; }
-  #hdb-rps td.num, #hdb-rps th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #hdb-rps table.sum th:first-child { width: 34%; }
-  #hdb-rps .na { color: #aab0bd; }
-  #hdb-rps details { border-top: 1px solid var(--line); }
-  #hdb-rps details summary { cursor: pointer; padding: 10px 16px; font-size: 13px; color: var(--muted); }
-  #hdb-rps details summary:hover { color: var(--accent); }
-  #hdb-rps table.proj { font-size: 13px; }
-  #hdb-rps table.proj td, #hdb-rps table.proj th { padding: 7px 16px; }
-  #hdb-rps table.proj td.pname { font-weight: 600; }
-  #hdb-rps .tile .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
-  #hdb-rps .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; font-weight: 400; white-space: nowrap; }
-  #hdb-rps .pill.Prime, #hdb-rps .pill.PLH { border-color: #c8102e55; color: var(--accent); }
-  #hdb-rps .pill.Plus { border-color: #6250d655; color: #6250d6; }
-  #hdb-rps footer { color: var(--muted); font-size: 12px; padding: 8px 24px 32px; max-width: 1000px; margin: 0 auto; line-height: 1.5; }
-  #hdb-rps footer a { color: var(--muted); }
-  #hdb-rps svg.chart { width: 100%; height: auto; }
-  #hdb-rps .tip .tr { color: var(--muted); padding-left: 6px; }
-  #hdb-rps .tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  @container rps (max-width: 640px) {
-    #hdb-rps header { padding: 16px; } #hdb-rps header h1 { font-size: 19px; } #hdb-rps header p { font-size: 13px; }
-    #hdb-rps main { padding: 12px; }
-    #hdb-rps .controls { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
-    #hdb-rps .controls label { width: 100%; }
-    #hdb-rps select { min-width: 0; width: 100%; font-size: 16px; }
-    #hdb-rps #rps-status { font-size: 12px; margin: 12px 0; }
-    #hdb-rps .summary { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-    #hdb-rps .tile { padding: 10px; } #hdb-rps .tile .v { font-size: 15px; } #hdb-rps .tile .s { font-size: 11px; }
-    #hdb-rps .chart-card { padding: 12px 10px 6px; } #hdb-rps .chart-card .sub { font-size: 12px; }
-    #hdb-rps .legend button { font-size: 12px; padding: 3px 8px; }
-    #hdb-rps svg.chart text { font-size: 11px; }
-    #hdb-rps .tip { font-size: 12px; white-space: normal; max-width: 100%; }
-    #hdb-rps .tip .tr { display: block; padding-left: 0; font-size: 11px; }
-    #hdb-rps .tip .row { flex-wrap: wrap; } #hdb-rps .tip .row span:last-child { padding-left: 4px; text-align: right; }
-    #hdb-rps .year h3 { font-size: 14px; padding: 9px 12px; }
-    #hdb-rps table { font-size: 13px; } #hdb-rps th, #hdb-rps td { padding: 8px 8px; } #hdb-rps th { font-size: 11px; }
-    #hdb-rps table.proj td, #hdb-rps table.proj th { padding: 6px 8px; }
-    #hdb-rps footer { padding: 8px 12px 24px; }
+  #hdb-rpe .year { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+  #hdb-rpe .year h3 { margin: 0; padding: 10px 16px; font-size: 15px; background: var(--accent-soft); color: var(--accent); }
+  #hdb-rpe table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #hdb-rpe th, #hdb-rpe td { text-align: left; padding: 9px 16px; border-top: 1px solid var(--line); }
+  #hdb-rpe th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; border-top: none; }
+  #hdb-rpe td.num, #hdb-rpe th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #hdb-rpe table.sum th:first-child { width: 34%; }
+  #hdb-rpe .na { color: #aab0bd; }
+  #hdb-rpe details { border-top: 1px solid var(--line); }
+  #hdb-rpe details summary { cursor: pointer; padding: 10px 16px; font-size: 13px; color: var(--muted); }
+  #hdb-rpe details summary:hover { color: var(--accent); }
+  #hdb-rpe table.proj { font-size: 13px; }
+  #hdb-rpe table.proj td, #hdb-rpe table.proj th { padding: 7px 16px; }
+  #hdb-rpe table.proj td.pname { font-weight: 600; }
+  #hdb-rpe .tile .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  #hdb-rpe .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; font-weight: 400; white-space: nowrap; }
+  #hdb-rpe .pill.Prime, #hdb-rpe .pill.PLH { border-color: #c8102e55; color: var(--accent); }
+  #hdb-rpe .pill.Plus { border-color: #6250d655; color: #6250d6; }
+  #hdb-rpe footer { color: var(--muted); font-size: 12px; padding: 8px 24px 32px; max-width: 1000px; margin: 0 auto; line-height: 1.5; }
+  #hdb-rpe footer a { color: var(--muted); }
+  #hdb-rpe svg.chart { width: 100%; height: auto; }
+  #hdb-rpe .tip .tr { color: var(--muted); padding-left: 6px; }
+  #hdb-rpe .tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @container rpe (max-width: 640px) {
+    #hdb-rpe header { padding: 16px; } #hdb-rpe header h1 { font-size: 19px; } #hdb-rpe header p { font-size: 13px; }
+    #hdb-rpe main { padding: 12px; }
+    #hdb-rpe .controls { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+    #hdb-rpe .controls label { width: 100%; }
+    #hdb-rpe select { min-width: 0; width: 100%; font-size: 16px; }
+    #hdb-rpe #rpe-status { font-size: 12px; margin: 12px 0; }
+    #hdb-rpe .summary { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+    #hdb-rpe .tile { padding: 10px; } #hdb-rpe .tile .v { font-size: 15px; } #hdb-rpe .tile .s { font-size: 11px; }
+    #hdb-rpe .chart-card { padding: 12px 10px 6px; } #hdb-rpe .chart-card .sub { font-size: 12px; }
+    #hdb-rpe .legend button { font-size: 12px; padding: 3px 8px; }
+    #hdb-rpe svg.chart text { font-size: 11px; }
+    #hdb-rpe .tip { font-size: 12px; white-space: normal; max-width: 100%; }
+    #hdb-rpe .tip .tr { display: block; padding-left: 0; font-size: 11px; }
+    #hdb-rpe .tip .row { flex-wrap: wrap; } #hdb-rpe .tip .row span:last-child { padding-left: 4px; text-align: right; }
+    #hdb-rpe .year h3 { font-size: 14px; padding: 9px 12px; }
+    #hdb-rpe table { font-size: 13px; } #hdb-rpe th, #hdb-rpe td { padding: 8px 8px; } #hdb-rpe th { font-size: 11px; }
+    #hdb-rpe table.proj td, #hdb-rpe table.proj th { padding: 6px 8px; }
+    #hdb-rpe footer { padding: 8px 12px 24px; }
   }
-  #hdb-rps #rps-map { height: 480px; border-radius: 8px; border: 1px solid var(--line); z-index: 0; }
-  #hdb-rps .map-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 10px; }
-  #hdb-rps .map-bar label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  #hdb-rps .map-bar select { min-width: 0; width: auto; font-size: 14px; padding: 6px 8px; }
-  #hdb-rps .map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
-  #hdb-rps .map-legend .bin { display: inline-flex; align-items: center; gap: 5px; }
-  #hdb-rps .map-legend .dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
-  #hdb-rps .leaflet-popup-content { font-family: inherit; font-size: 13px; line-height: 1.45; margin: 10px 12px; min-width: 210px; }
-  #hdb-rps .pop-h { font-weight: 600; font-size: 14px; } #hdb-rps .pop-s { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-  #hdb-rps .pop-r { border-top: 1px solid var(--line); padding: 5px 0; } #hdb-rps .pop-r b { display: inline-flex; align-items: center; gap: 6px; }
-  #hdb-rps .pop-r .m { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  #hdb-rps .leaflet-tooltip { font-family: inherit; font-size: 12px; }
-  @container rps (max-width: 640px) { #hdb-rps #rps-map { height: 360px; } }
+  #hdb-rpe #rpe-map { height: 480px; border-radius: 8px; border: 1px solid var(--line); z-index: 0; }
+  #hdb-rpe .map-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 10px; }
+  #hdb-rpe .map-bar label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  #hdb-rpe .map-bar select { min-width: 0; width: auto; font-size: 14px; padding: 6px 8px; }
+  #hdb-rpe .map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
+  #hdb-rpe .map-legend .bin { display: inline-flex; align-items: center; gap: 5px; }
+  #hdb-rpe .map-legend .dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  #hdb-rpe .leaflet-popup-content { font-family: inherit; font-size: 13px; line-height: 1.45; margin: 10px 12px; min-width: 210px; }
+  #hdb-rpe .pop-h { font-weight: 600; font-size: 14px; } #hdb-rpe .pop-s { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  #hdb-rpe .pop-r { border-top: 1px solid var(--line); padding: 5px 0; } #hdb-rpe .pop-r b { display: inline-flex; align-items: center; gap: 6px; }
+  #hdb-rpe .pop-r .m { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #hdb-rpe .leaflet-tooltip { font-family: inherit; font-size: 12px; }
+  @container rpe (max-width: 640px) { #hdb-rpe #rpe-map { height: 360px; } }
 /* required styles */
 
-#hdb-rps .leaflet-pane, #hdb-rps .leaflet-tile, #hdb-rps .leaflet-marker-icon, #hdb-rps .leaflet-marker-shadow, #hdb-rps .leaflet-tile-container, #hdb-rps .leaflet-pane > svg, #hdb-rps .leaflet-pane > canvas, #hdb-rps .leaflet-zoom-box, #hdb-rps .leaflet-image-layer, #hdb-rps .leaflet-layer {
+#hdb-rpe .leaflet-pane, #hdb-rpe .leaflet-tile, #hdb-rpe .leaflet-marker-icon, #hdb-rpe .leaflet-marker-shadow, #hdb-rpe .leaflet-tile-container, #hdb-rpe .leaflet-pane > svg, #hdb-rpe .leaflet-pane > canvas, #hdb-rpe .leaflet-zoom-box, #hdb-rpe .leaflet-image-layer, #hdb-rpe .leaflet-layer {
 	position: absolute;
 	left: 0;
 	top: 0;
 	}
-#hdb-rps .leaflet-container {
+#hdb-rpe .leaflet-container {
 	overflow: hidden;
 	}
-#hdb-rps .leaflet-tile, #hdb-rps .leaflet-marker-icon, #hdb-rps .leaflet-marker-shadow {
+#hdb-rpe .leaflet-tile, #hdb-rpe .leaflet-marker-icon, #hdb-rpe .leaflet-marker-shadow {
 	-webkit-user-select: none;
 	   -moz-user-select: none;
 	        user-select: none;
 	  -webkit-user-drag: none;
 	}
 /* Prevents IE11 from highlighting tiles in blue */
-#hdb-rps .leaflet-tile::selection {
+#hdb-rpe .leaflet-tile::selection {
 	background: transparent;
 }
 /* Safari renders non-retina tile on retina better with this, but Chrome is worse */
-#hdb-rps .leaflet-safari .leaflet-tile {
+#hdb-rpe .leaflet-safari .leaflet-tile {
 	image-rendering: -webkit-optimize-contrast;
 	}
 /* hack that prevents hw layers "stretching" when loading new tiles */
-#hdb-rps .leaflet-safari .leaflet-tile-container {
+#hdb-rpe .leaflet-safari .leaflet-tile-container {
 	width: 1600px;
 	height: 1600px;
 	-webkit-transform-origin: 0 0;
 	}
-#hdb-rps .leaflet-marker-icon, #hdb-rps .leaflet-marker-shadow {
+#hdb-rpe .leaflet-marker-icon, #hdb-rpe .leaflet-marker-shadow {
 	display: block;
 	}
 /* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
 /* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
-#hdb-rps .leaflet-container .leaflet-overlay-pane svg {
+#hdb-rpe .leaflet-container .leaflet-overlay-pane svg {
 	max-width: none !important;
 	max-height: none !important;
 	}
-#hdb-rps .leaflet-container .leaflet-marker-pane img, #hdb-rps .leaflet-container .leaflet-shadow-pane img, #hdb-rps .leaflet-container .leaflet-tile-pane img, #hdb-rps .leaflet-container img.leaflet-image-layer, #hdb-rps .leaflet-container .leaflet-tile {
+#hdb-rpe .leaflet-container .leaflet-marker-pane img, #hdb-rpe .leaflet-container .leaflet-shadow-pane img, #hdb-rpe .leaflet-container .leaflet-tile-pane img, #hdb-rpe .leaflet-container img.leaflet-image-layer, #hdb-rpe .leaflet-container .leaflet-tile {
 	max-width: none !important;
 	max-height: none !important;
 	width: auto;
 	padding: 0;
 	}
 
-#hdb-rps .leaflet-container img.leaflet-tile {
+#hdb-rpe .leaflet-container img.leaflet-tile {
 	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
 	mix-blend-mode: plus-lighter;
 }
 
-#hdb-rps .leaflet-container.leaflet-touch-zoom {
+#hdb-rpe .leaflet-container.leaflet-touch-zoom {
 	-ms-touch-action: pan-x pan-y;
 	touch-action: pan-x pan-y;
 	}
-#hdb-rps .leaflet-container.leaflet-touch-drag {
+#hdb-rpe .leaflet-container.leaflet-touch-drag {
 	-ms-touch-action: pinch-zoom;
 	/* Fallback for FF which doesn't support pinch-zoom */
 	touch-action: none;
 	touch-action: pinch-zoom;
 }
-#hdb-rps .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+#hdb-rpe .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
 	-ms-touch-action: none;
 	touch-action: none;
 }
-#hdb-rps .leaflet-container {
+#hdb-rpe .leaflet-container {
 	-webkit-tap-highlight-color: transparent;
 }
-#hdb-rps .leaflet-container a {
+#hdb-rpe .leaflet-container a {
 	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
 }
-#hdb-rps .leaflet-tile {
+#hdb-rpe .leaflet-tile {
 	filter: inherit;
 	visibility: hidden;
 	}
-#hdb-rps .leaflet-tile-loaded {
+#hdb-rpe .leaflet-tile-loaded {
 	visibility: inherit;
 	}
-#hdb-rps .leaflet-zoom-box {
+#hdb-rpe .leaflet-zoom-box {
 	width: 0;
 	height: 0;
 	-moz-box-sizing: border-box;
@@ -195,27 +195,27 @@
 	z-index: 800;
 	}
 /* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
-#hdb-rps .leaflet-overlay-pane svg {
+#hdb-rpe .leaflet-overlay-pane svg {
 	-moz-user-select: none;
 	}
 
-#hdb-rps .leaflet-pane { z-index: 400; }
+#hdb-rpe .leaflet-pane { z-index: 400; }
 
-#hdb-rps .leaflet-tile-pane { z-index: 200; }
-#hdb-rps .leaflet-overlay-pane { z-index: 400; }
-#hdb-rps .leaflet-shadow-pane { z-index: 500; }
-#hdb-rps .leaflet-marker-pane { z-index: 600; }
-#hdb-rps .leaflet-tooltip-pane { z-index: 650; }
-#hdb-rps .leaflet-popup-pane { z-index: 700; }
+#hdb-rpe .leaflet-tile-pane { z-index: 200; }
+#hdb-rpe .leaflet-overlay-pane { z-index: 400; }
+#hdb-rpe .leaflet-shadow-pane { z-index: 500; }
+#hdb-rpe .leaflet-marker-pane { z-index: 600; }
+#hdb-rpe .leaflet-tooltip-pane { z-index: 650; }
+#hdb-rpe .leaflet-popup-pane { z-index: 700; }
 
-#hdb-rps .leaflet-map-pane canvas { z-index: 100; }
-#hdb-rps .leaflet-map-pane svg { z-index: 200; }
+#hdb-rpe .leaflet-map-pane canvas { z-index: 100; }
+#hdb-rpe .leaflet-map-pane svg { z-index: 200; }
 
-#hdb-rps .leaflet-vml-shape {
+#hdb-rpe .leaflet-vml-shape {
 	width: 1px;
 	height: 1px;
 	}
-#hdb-rps .lvml {
+#hdb-rpe .lvml {
 	behavior: url(#default#VML);
 	display: inline-block;
 	position: absolute;
@@ -224,103 +224,103 @@
 
 /* control positioning */
 
-#hdb-rps .leaflet-control {
+#hdb-rpe .leaflet-control {
 	position: relative;
 	z-index: 800;
 	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
 	pointer-events: auto;
 	}
-#hdb-rps .leaflet-top, #hdb-rps .leaflet-bottom {
+#hdb-rpe .leaflet-top, #hdb-rpe .leaflet-bottom {
 	position: absolute;
 	z-index: 1000;
 	pointer-events: none;
 	}
-#hdb-rps .leaflet-top {
+#hdb-rpe .leaflet-top {
 	top: 0;
 	}
-#hdb-rps .leaflet-right {
+#hdb-rpe .leaflet-right {
 	right: 0;
 	}
-#hdb-rps .leaflet-bottom {
+#hdb-rpe .leaflet-bottom {
 	bottom: 0;
 	}
-#hdb-rps .leaflet-left {
+#hdb-rpe .leaflet-left {
 	left: 0;
 	}
-#hdb-rps .leaflet-control {
+#hdb-rpe .leaflet-control {
 	float: left;
 	clear: both;
 	}
-#hdb-rps .leaflet-right .leaflet-control {
+#hdb-rpe .leaflet-right .leaflet-control {
 	float: right;
 	}
-#hdb-rps .leaflet-top .leaflet-control {
+#hdb-rpe .leaflet-top .leaflet-control {
 	margin-top: 10px;
 	}
-#hdb-rps .leaflet-bottom .leaflet-control {
+#hdb-rpe .leaflet-bottom .leaflet-control {
 	margin-bottom: 10px;
 	}
-#hdb-rps .leaflet-left .leaflet-control {
+#hdb-rpe .leaflet-left .leaflet-control {
 	margin-left: 10px;
 	}
-#hdb-rps .leaflet-right .leaflet-control {
+#hdb-rpe .leaflet-right .leaflet-control {
 	margin-right: 10px;
 	}
 
 
 /* zoom and fade animations */
 
-#hdb-rps .leaflet-fade-anim .leaflet-popup {
+#hdb-rpe .leaflet-fade-anim .leaflet-popup {
 	opacity: 0;
 	-webkit-transition: opacity 0.2s linear;
 	   -moz-transition: opacity 0.2s linear;
 	        transition: opacity 0.2s linear;
 	}
-#hdb-rps .leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+#hdb-rpe .leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
 	opacity: 1;
 	}
-#hdb-rps .leaflet-zoom-animated {
+#hdb-rpe .leaflet-zoom-animated {
 	-webkit-transform-origin: 0 0;
 	    -ms-transform-origin: 0 0;
 	        transform-origin: 0 0;
 	}
-#hdb-rps svg.leaflet-zoom-animated {
+#hdb-rpe svg.leaflet-zoom-animated {
 	will-change: transform;
 }
 
-#hdb-rps .leaflet-zoom-anim .leaflet-zoom-animated {
+#hdb-rpe .leaflet-zoom-anim .leaflet-zoom-animated {
 	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
 	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
 	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
 	}
-#hdb-rps .leaflet-zoom-anim .leaflet-tile, #hdb-rps .leaflet-pan-anim .leaflet-tile {
+#hdb-rpe .leaflet-zoom-anim .leaflet-tile, #hdb-rpe .leaflet-pan-anim .leaflet-tile {
 	-webkit-transition: none;
 	   -moz-transition: none;
 	        transition: none;
 	}
 
-#hdb-rps .leaflet-zoom-anim .leaflet-zoom-hide {
+#hdb-rpe .leaflet-zoom-anim .leaflet-zoom-hide {
 	visibility: hidden;
 	}
 
 
 /* cursors */
 
-#hdb-rps .leaflet-interactive {
+#hdb-rpe .leaflet-interactive {
 	cursor: pointer;
 	}
-#hdb-rps .leaflet-grab {
+#hdb-rpe .leaflet-grab {
 	cursor: -webkit-grab;
 	cursor:    -moz-grab;
 	cursor:         grab;
 	}
-#hdb-rps .leaflet-crosshair, #hdb-rps .leaflet-crosshair .leaflet-interactive {
+#hdb-rpe .leaflet-crosshair, #hdb-rpe .leaflet-crosshair .leaflet-interactive {
 	cursor: crosshair;
 	}
-#hdb-rps .leaflet-popup-pane, #hdb-rps .leaflet-control {
+#hdb-rpe .leaflet-popup-pane, #hdb-rpe .leaflet-control {
 	cursor: auto;
 	}
-#hdb-rps .leaflet-dragging .leaflet-grab, #hdb-rps .leaflet-dragging .leaflet-grab .leaflet-interactive, #hdb-rps .leaflet-dragging .leaflet-marker-draggable {
+#hdb-rpe .leaflet-dragging .leaflet-grab, #hdb-rpe .leaflet-dragging .leaflet-grab .leaflet-interactive, #hdb-rpe .leaflet-dragging .leaflet-marker-draggable {
 	cursor: move;
 	cursor: -webkit-grabbing;
 	cursor:    -moz-grabbing;
@@ -328,32 +328,32 @@
 	}
 
 /* marker & overlays interactivity */
-#hdb-rps .leaflet-marker-icon, #hdb-rps .leaflet-marker-shadow, #hdb-rps .leaflet-image-layer, #hdb-rps .leaflet-pane > svg path, #hdb-rps .leaflet-tile-container {
+#hdb-rpe .leaflet-marker-icon, #hdb-rpe .leaflet-marker-shadow, #hdb-rpe .leaflet-image-layer, #hdb-rpe .leaflet-pane > svg path, #hdb-rpe .leaflet-tile-container {
 	pointer-events: none;
 	}
 
-#hdb-rps .leaflet-marker-icon.leaflet-interactive, #hdb-rps .leaflet-image-layer.leaflet-interactive, #hdb-rps .leaflet-pane > svg path.leaflet-interactive, #hdb-rps svg.leaflet-image-layer.leaflet-interactive path {
+#hdb-rpe .leaflet-marker-icon.leaflet-interactive, #hdb-rpe .leaflet-image-layer.leaflet-interactive, #hdb-rpe .leaflet-pane > svg path.leaflet-interactive, #hdb-rpe svg.leaflet-image-layer.leaflet-interactive path {
 	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
 	pointer-events: auto;
 	}
 
 /* visual tweaks */
 
-#hdb-rps .leaflet-container {
+#hdb-rpe .leaflet-container {
 	background: #ddd;
 	outline-offset: 1px;
 	}
-#hdb-rps .leaflet-container a {
+#hdb-rpe .leaflet-container a {
 	color: #0078A8;
 	}
-#hdb-rps .leaflet-zoom-box {
+#hdb-rpe .leaflet-zoom-box {
 	border: 2px dotted #38f;
 	background: rgba(255,255,255,0.5);
 	}
 
 
 /* general typography */
-#hdb-rps .leaflet-container {
+#hdb-rpe .leaflet-container {
 	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
 	font-size: 12px;
 	font-size: 0.75rem;
@@ -363,11 +363,11 @@
 
 /* general toolbar styles */
 
-#hdb-rps .leaflet-bar {
+#hdb-rpe .leaflet-bar {
 	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
 	border-radius: 4px;
 	}
-#hdb-rps .leaflet-bar a {
+#hdb-rpe .leaflet-bar a {
 	background-color: #fff;
 	border-bottom: 1px solid #ccc;
 	width: 26px;
@@ -378,145 +378,145 @@
 	text-decoration: none;
 	color: black;
 	}
-#hdb-rps .leaflet-bar a, #hdb-rps .leaflet-control-layers-toggle {
+#hdb-rpe .leaflet-bar a, #hdb-rpe .leaflet-control-layers-toggle {
 	background-position: 50% 50%;
 	background-repeat: no-repeat;
 	display: block;
 	}
-#hdb-rps .leaflet-bar a:hover, #hdb-rps .leaflet-bar a:focus {
+#hdb-rpe .leaflet-bar a:hover, #hdb-rpe .leaflet-bar a:focus {
 	background-color: #f4f4f4;
 	}
-#hdb-rps .leaflet-bar a:first-child {
+#hdb-rpe .leaflet-bar a:first-child {
 	border-top-left-radius: 4px;
 	border-top-right-radius: 4px;
 	}
-#hdb-rps .leaflet-bar a:last-child {
+#hdb-rpe .leaflet-bar a:last-child {
 	border-bottom-left-radius: 4px;
 	border-bottom-right-radius: 4px;
 	border-bottom: none;
 	}
-#hdb-rps .leaflet-bar a.leaflet-disabled {
+#hdb-rpe .leaflet-bar a.leaflet-disabled {
 	cursor: default;
 	background-color: #f4f4f4;
 	color: #bbb;
 	}
 
-#hdb-rps .leaflet-touch .leaflet-bar a {
+#hdb-rpe .leaflet-touch .leaflet-bar a {
 	width: 30px;
 	height: 30px;
 	line-height: 30px;
 	}
-#hdb-rps .leaflet-touch .leaflet-bar a:first-child {
+#hdb-rpe .leaflet-touch .leaflet-bar a:first-child {
 	border-top-left-radius: 2px;
 	border-top-right-radius: 2px;
 	}
-#hdb-rps .leaflet-touch .leaflet-bar a:last-child {
+#hdb-rpe .leaflet-touch .leaflet-bar a:last-child {
 	border-bottom-left-radius: 2px;
 	border-bottom-right-radius: 2px;
 	}
 
 /* zoom control */
 
-#hdb-rps .leaflet-control-zoom-in, #hdb-rps .leaflet-control-zoom-out {
+#hdb-rpe .leaflet-control-zoom-in, #hdb-rpe .leaflet-control-zoom-out {
 	font: bold 18px 'Lucida Console', Monaco, monospace;
 	text-indent: 1px;
 	}
 
-#hdb-rps .leaflet-touch .leaflet-control-zoom-in, #hdb-rps .leaflet-touch .leaflet-control-zoom-out {
+#hdb-rpe .leaflet-touch .leaflet-control-zoom-in, #hdb-rpe .leaflet-touch .leaflet-control-zoom-out {
 	font-size: 22px;
 	}
 
 
 /* layers control */
 
-#hdb-rps .leaflet-control-layers {
+#hdb-rpe .leaflet-control-layers {
 	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
 	background: #fff;
 	border-radius: 5px;
 	}
-#hdb-rps .leaflet-control-layers-toggle {
+#hdb-rpe .leaflet-control-layers-toggle {
 	background-image: url(images/layers.png);
 	width: 36px;
 	height: 36px;
 	}
-#hdb-rps .leaflet-retina .leaflet-control-layers-toggle {
+#hdb-rpe .leaflet-retina .leaflet-control-layers-toggle {
 	background-image: url(images/layers-2x.png);
 	background-size: 26px 26px;
 	}
-#hdb-rps .leaflet-touch .leaflet-control-layers-toggle {
+#hdb-rpe .leaflet-touch .leaflet-control-layers-toggle {
 	width: 44px;
 	height: 44px;
 	}
-#hdb-rps .leaflet-control-layers .leaflet-control-layers-list, #hdb-rps .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+#hdb-rpe .leaflet-control-layers .leaflet-control-layers-list, #hdb-rpe .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
 	display: none;
 	}
-#hdb-rps .leaflet-control-layers-expanded .leaflet-control-layers-list {
+#hdb-rpe .leaflet-control-layers-expanded .leaflet-control-layers-list {
 	display: block;
 	position: relative;
 	}
-#hdb-rps .leaflet-control-layers-expanded {
+#hdb-rpe .leaflet-control-layers-expanded {
 	padding: 6px 10px 6px 6px;
 	color: #333;
 	background: #fff;
 	}
-#hdb-rps .leaflet-control-layers-scrollbar {
+#hdb-rpe .leaflet-control-layers-scrollbar {
 	overflow-y: scroll;
 	overflow-x: hidden;
 	padding-right: 5px;
 	}
-#hdb-rps .leaflet-control-layers-selector {
+#hdb-rpe .leaflet-control-layers-selector {
 	margin-top: 2px;
 	position: relative;
 	top: 1px;
 	}
-#hdb-rps .leaflet-control-layers label {
+#hdb-rpe .leaflet-control-layers label {
 	display: block;
 	font-size: 13px;
 	font-size: 1.08333em;
 	}
-#hdb-rps .leaflet-control-layers-separator {
+#hdb-rpe .leaflet-control-layers-separator {
 	height: 0;
 	border-top: 1px solid #ddd;
 	margin: 5px -10px 5px -6px;
 	}
 
 /* Default icon URLs */
-#hdb-rps .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+#hdb-rpe .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
 	background-image: url(images/marker-icon.png);
 	}
 
 
 /* attribution and scale controls */
 
-#hdb-rps .leaflet-container .leaflet-control-attribution {
+#hdb-rpe .leaflet-container .leaflet-control-attribution {
 	background: #fff;
 	background: rgba(255, 255, 255, 0.8);
 	margin: 0;
 	}
-#hdb-rps .leaflet-control-attribution, #hdb-rps .leaflet-control-scale-line {
+#hdb-rpe .leaflet-control-attribution, #hdb-rpe .leaflet-control-scale-line {
 	padding: 0 5px;
 	color: #333;
 	line-height: 1.4;
 	}
-#hdb-rps .leaflet-control-attribution a {
+#hdb-rpe .leaflet-control-attribution a {
 	text-decoration: none;
 	}
-#hdb-rps .leaflet-control-attribution a:hover, #hdb-rps .leaflet-control-attribution a:focus {
+#hdb-rpe .leaflet-control-attribution a:hover, #hdb-rpe .leaflet-control-attribution a:focus {
 	text-decoration: underline;
 	}
-#hdb-rps .leaflet-attribution-flag {
+#hdb-rpe .leaflet-attribution-flag {
 	display: inline !important;
 	vertical-align: baseline !important;
 	width: 1em;
 	height: 0.6669em;
 	}
-#hdb-rps .leaflet-left .leaflet-control-scale {
+#hdb-rpe .leaflet-left .leaflet-control-scale {
 	margin-left: 5px;
 	}
-#hdb-rps .leaflet-bottom .leaflet-control-scale {
+#hdb-rpe .leaflet-bottom .leaflet-control-scale {
 	margin-bottom: 5px;
 	}
-#hdb-rps .leaflet-control-scale-line {
+#hdb-rpe .leaflet-control-scale-line {
 	border: 2px solid #777;
 	border-top: none;
 	line-height: 1.1;
@@ -527,19 +527,19 @@
 	background: rgba(255, 255, 255, 0.8);
 	text-shadow: 1px 1px #fff;
 	}
-#hdb-rps .leaflet-control-scale-line:not(:first-child) {
+#hdb-rpe .leaflet-control-scale-line:not(:first-child) {
 	border-top: 2px solid #777;
 	border-bottom: none;
 	margin-top: -2px;
 	}
-#hdb-rps .leaflet-control-scale-line:not(:first-child):not(:last-child) {
+#hdb-rpe .leaflet-control-scale-line:not(:first-child):not(:last-child) {
 	border-bottom: 2px solid #777;
 	}
 
-#hdb-rps .leaflet-touch .leaflet-control-attribution, #hdb-rps .leaflet-touch .leaflet-control-layers, #hdb-rps .leaflet-touch .leaflet-bar {
+#hdb-rpe .leaflet-touch .leaflet-control-attribution, #hdb-rpe .leaflet-touch .leaflet-control-layers, #hdb-rpe .leaflet-touch .leaflet-bar {
 	box-shadow: none;
 	}
-#hdb-rps .leaflet-touch .leaflet-control-layers, #hdb-rps .leaflet-touch .leaflet-bar {
+#hdb-rpe .leaflet-touch .leaflet-control-layers, #hdb-rpe .leaflet-touch .leaflet-bar {
 	border: 2px solid rgba(0,0,0,0.2);
 	background-clip: padding-box;
 	}
@@ -547,28 +547,28 @@
 
 /* popup */
 
-#hdb-rps .leaflet-popup {
+#hdb-rpe .leaflet-popup {
 	position: absolute;
 	text-align: center;
 	margin-bottom: 20px;
 	}
-#hdb-rps .leaflet-popup-content-wrapper {
+#hdb-rpe .leaflet-popup-content-wrapper {
 	padding: 1px;
 	text-align: left;
 	border-radius: 12px;
 	}
-#hdb-rps .leaflet-popup-content {
+#hdb-rpe .leaflet-popup-content {
 	margin: 13px 24px 13px 20px;
 	line-height: 1.3;
 	font-size: 13px;
 	font-size: 1.08333em;
 	min-height: 1px;
 	}
-#hdb-rps .leaflet-popup-content p {
+#hdb-rpe .leaflet-popup-content p {
 	margin: 17px 0;
 	margin: 1.3em 0;
 	}
-#hdb-rps .leaflet-popup-tip-container {
+#hdb-rpe .leaflet-popup-tip-container {
 	width: 40px;
 	height: 20px;
 	position: absolute;
@@ -578,7 +578,7 @@
 	overflow: hidden;
 	pointer-events: none;
 	}
-#hdb-rps .leaflet-popup-tip {
+#hdb-rpe .leaflet-popup-tip {
 	width: 17px;
 	height: 17px;
 	padding: 1px;
@@ -591,12 +591,12 @@
 	    -ms-transform: rotate(45deg);
 	        transform: rotate(45deg);
 	}
-#hdb-rps .leaflet-popup-content-wrapper, #hdb-rps .leaflet-popup-tip {
+#hdb-rpe .leaflet-popup-content-wrapper, #hdb-rpe .leaflet-popup-tip {
 	background: white;
 	color: #333;
 	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
 	}
-#hdb-rps .leaflet-container a.leaflet-popup-close-button {
+#hdb-rpe .leaflet-container a.leaflet-popup-close-button {
 	position: absolute;
 	top: 0;
 	right: 0;
@@ -609,17 +609,17 @@
 	text-decoration: none;
 	background: transparent;
 	}
-#hdb-rps .leaflet-container a.leaflet-popup-close-button:hover, #hdb-rps .leaflet-container a.leaflet-popup-close-button:focus {
+#hdb-rpe .leaflet-container a.leaflet-popup-close-button:hover, #hdb-rpe .leaflet-container a.leaflet-popup-close-button:focus {
 	color: #585858;
 	}
-#hdb-rps .leaflet-popup-scrolled {
+#hdb-rpe .leaflet-popup-scrolled {
 	overflow: auto;
 	}
 
-#hdb-rps .leaflet-oldie .leaflet-popup-content-wrapper {
+#hdb-rpe .leaflet-oldie .leaflet-popup-content-wrapper {
 	-ms-zoom: 1;
 	}
-#hdb-rps .leaflet-oldie .leaflet-popup-tip {
+#hdb-rpe .leaflet-oldie .leaflet-popup-tip {
 	width: 24px;
 	margin: 0 auto;
 
@@ -627,14 +627,14 @@
 	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
 	}
 
-#hdb-rps .leaflet-oldie .leaflet-control-zoom, #hdb-rps .leaflet-oldie .leaflet-control-layers, #hdb-rps .leaflet-oldie .leaflet-popup-content-wrapper, #hdb-rps .leaflet-oldie .leaflet-popup-tip {
+#hdb-rpe .leaflet-oldie .leaflet-control-zoom, #hdb-rpe .leaflet-oldie .leaflet-control-layers, #hdb-rpe .leaflet-oldie .leaflet-popup-content-wrapper, #hdb-rpe .leaflet-oldie .leaflet-popup-tip {
 	border: 1px solid #999;
 	}
 
 
 /* div icon */
 
-#hdb-rps .leaflet-div-icon {
+#hdb-rpe .leaflet-div-icon {
 	background: #fff;
 	border: 1px solid #666;
 	}
@@ -642,7 +642,7 @@
 
 /* Tooltip */
 /* Base styles for the element that has a tooltip */
-#hdb-rps .leaflet-tooltip {
+#hdb-rpe .leaflet-tooltip {
 	position: absolute;
 	padding: 6px;
 	background-color: #fff;
@@ -657,11 +657,11 @@
 	pointer-events: none;
 	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
 	}
-#hdb-rps .leaflet-tooltip.leaflet-interactive {
+#hdb-rpe .leaflet-tooltip.leaflet-interactive {
 	cursor: pointer;
 	pointer-events: auto;
 	}
-#hdb-rps .leaflet-tooltip-top:before, #hdb-rps .leaflet-tooltip-bottom:before, #hdb-rps .leaflet-tooltip-left:before, #hdb-rps .leaflet-tooltip-right:before {
+#hdb-rpe .leaflet-tooltip-top:before, #hdb-rpe .leaflet-tooltip-bottom:before, #hdb-rpe .leaflet-tooltip-left:before, #hdb-rpe .leaflet-tooltip-right:before {
 	position: absolute;
 	pointer-events: none;
 	border: 6px solid transparent;
@@ -671,43 +671,43 @@
 
 /* Directions */
 
-#hdb-rps .leaflet-tooltip-bottom {
+#hdb-rpe .leaflet-tooltip-bottom {
 	margin-top: 6px;
 }
-#hdb-rps .leaflet-tooltip-top {
+#hdb-rpe .leaflet-tooltip-top {
 	margin-top: -6px;
 }
-#hdb-rps .leaflet-tooltip-bottom:before, #hdb-rps .leaflet-tooltip-top:before {
+#hdb-rpe .leaflet-tooltip-bottom:before, #hdb-rpe .leaflet-tooltip-top:before {
 	left: 50%;
 	margin-left: -6px;
 	}
-#hdb-rps .leaflet-tooltip-top:before {
+#hdb-rpe .leaflet-tooltip-top:before {
 	bottom: 0;
 	margin-bottom: -12px;
 	border-top-color: #fff;
 	}
-#hdb-rps .leaflet-tooltip-bottom:before {
+#hdb-rpe .leaflet-tooltip-bottom:before {
 	top: 0;
 	margin-top: -12px;
 	margin-left: -6px;
 	border-bottom-color: #fff;
 	}
-#hdb-rps .leaflet-tooltip-left {
+#hdb-rpe .leaflet-tooltip-left {
 	margin-left: -6px;
 }
-#hdb-rps .leaflet-tooltip-right {
+#hdb-rpe .leaflet-tooltip-right {
 	margin-left: 6px;
 }
-#hdb-rps .leaflet-tooltip-left:before, #hdb-rps .leaflet-tooltip-right:before {
+#hdb-rpe .leaflet-tooltip-left:before, #hdb-rpe .leaflet-tooltip-right:before {
 	top: 50%;
 	margin-top: -6px;
 	}
-#hdb-rps .leaflet-tooltip-left:before {
+#hdb-rpe .leaflet-tooltip-left:before {
 	right: 0;
 	margin-right: -12px;
 	border-left-color: #fff;
 	}
-#hdb-rps .leaflet-tooltip-right:before {
+#hdb-rpe .leaflet-tooltip-right:before {
 	left: 0;
 	margin-left: -12px;
 	border-right-color: #fff;
@@ -715,7 +715,7 @@
 
 /* Printing */
 
-#hdb-rps @media print {
+#hdb-rpe @media print {
 	/* Prevent printers from removing background-images of controls. */
 	.leaflet-control {
 		-webkit-print-color-adjust: exact;
@@ -725,70 +725,74 @@
 
 
   /* --- isolation from host theme + break out of narrow content column --- */
-  #hdb-rps { container: rps / inline-size; position: relative; box-sizing: border-box;
+  #hdb-rpe { container: rpe / inline-size; position: relative; box-sizing: border-box;
     width: min(1100px, calc(100vw - 24px)); left: 50%; margin: 24px 0 24px calc(min(1100px, calc(100vw - 24px)) / -2);
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.4;
     color: var(--ink); background: var(--bg); text-align: left; letter-spacing: normal; text-transform: none; border-radius: 12px; overflow: hidden; }
-  #hdb-rps h1, #hdb-rps h2, #hdb-rps h3, #hdb-rps p, #hdb-rps label, #hdb-rps select, #hdb-rps button, #hdb-rps table, #hdb-rps th, #hdb-rps td, #hdb-rps footer, #hdb-rps header, #hdb-rps main, #hdb-rps details, #hdb-rps summary {
+  #hdb-rpe h1, #hdb-rpe h2, #hdb-rpe h3, #hdb-rpe p, #hdb-rpe label, #hdb-rpe select, #hdb-rpe button, #hdb-rpe table, #hdb-rpe th, #hdb-rpe td, #hdb-rpe footer, #hdb-rpe header, #hdb-rpe main, #hdb-rpe details, #hdb-rpe summary {
     font-family: inherit; font-style: normal; letter-spacing: normal; text-transform: none; text-decoration: none; line-height: 1.4; }
-  #hdb-rps h1, #hdb-rps h2, #hdb-rps h3 { font-weight: 650; color: var(--ink); }
-  #hdb-rps th { text-transform: uppercase; letter-spacing: .03em; }
-  #hdb-rps .tile .k { text-transform: none; }
-  #hdb-rps p { margin-top: 0; }
-  #hdb-rps button, #hdb-rps select { box-shadow: none; text-shadow: none; height: auto; }
-  #hdb-rps table { margin: 0; border: 0; }
-  #hdb-rps main { max-width: none; }
-  #hdb-rps header { box-shadow: none; position: static; margin: 0; }
-  #hdb-rps footer { max-width: none; }
-  #hdb-rps div, #hdb-rps span, #hdb-rps b, #hdb-rps small { font-family: inherit; }
-  #hdb-rps p { font-size: 13px; line-height: 1.45; }
-  #hdb-rps svg { max-width: none; }
-  #hdb-rps .leaflet-container img { max-width: none !important; }
+  #hdb-rpe h1, #hdb-rpe h2, #hdb-rpe h3 { font-weight: 650; color: var(--ink); }
+  #hdb-rpe th { text-transform: uppercase; letter-spacing: .03em; }
+  #hdb-rpe .tile .k { text-transform: none; }
+  #hdb-rpe p { margin-top: 0; }
+  #hdb-rpe button, #hdb-rpe select { box-shadow: none; text-shadow: none; height: auto; }
+  #hdb-rpe table { margin: 0; border: 0; }
+  #hdb-rpe main { max-width: none; }
+  #hdb-rpe header { box-shadow: none; position: static; margin: 0; }
+  #hdb-rpe footer { max-width: none; }
+  #hdb-rpe div, #hdb-rpe span, #hdb-rpe b, #hdb-rpe small { font-family: inherit; }
+  #hdb-rpe p { font-size: 13px; line-height: 1.45; }
+  #hdb-rpe svg { max-width: none; }
+  #hdb-rpe .leaflet-container img { max-width: none !important; }
 </style>
 </head>
 <body>
-<div id="hdb-rps">
+<div id="hdb-rpe">
 <header>
-  <h1>Resale Price Simple Explorer</h1>
-  <p>Prices of HDB flats sold on the resale market over the latest 12 months, for every town and flat type.</p>
+  <h1>HDB Resale Price Explorer</h1>
+  <p>Prices of HDB flats sold on the resale market, for every town, by year and flat type.</p>
 </header>
 
 <main>
   <div class="controls">
     <label>Town
-      <select id="rps-town"><option>Loading…</option></select>
+      <select id="rpe-town"><option>Loading…</option></select>
+    </label>
+    <label>Year (table)
+      <select id="rpe-year"><option value="">All years</option></select>
     </label>
     <label>Flat type
-      <select id="rps-room"><option value="">All flat types</option></select>
+      <select id="rpe-room"><option value="">All flat types</option></select>
     </label>
   </div>
 
-  <div id="rps-status">Loading…</div>
-  <div id="rps-summary" class="summary"></div>
+  <div id="rpe-status">Loading…</div>
+  <div id="rpe-summary" class="summary"></div>
 
   <div class="chart-card">
-    <h2 id="rps-chartTitle">Monthly resale prices</h2>
-    <p class="sub" id="rps-cap"></p>
+    <h2 id="rpe-chartTitle">Price trend</h2>
+    <p class="sub" id="rpe-cap"></p>
     <div class="view-toggle" role="group" aria-label="Chart view">
       <button type="button" data-view="range" aria-pressed="true">Median + price range</button><button type="button" data-view="median" aria-pressed="false">Median only</button>
     </div>
-    <div class="legend" id="rps-legend"></div>
-    <div class="chart-wrap" id="rps-chartWrap">
-      <svg class="chart" id="rps-chart" role="img" aria-label="Resale price trend by flat type"></svg>
-      <div class="tip" id="rps-tip"></div>
+    <div class="legend" id="rpe-legend"></div>
+    <div class="chart-wrap" id="rpe-chartWrap">
+      <svg class="chart" id="rpe-chart" role="img" aria-label="Resale price trend by flat type"></svg>
+      <div class="tip" id="rpe-tip"></div>
     </div>
+    <p class="sub" id="rpe-ytd" style="margin:6px 0 4px;font-size:12px"></p>
   </div>
 
-  <div class="chart-card" id="rps-mapCard">
-    <h2 id="rps-mapTitle">Resale prices by block</h2>
-    <p class="sub" id="rps-mapSub"></p>
-    <div class="map-bar" style="display:none"><label>Year <select id="rps-mapYear"></select></label></div>
-    <div id="rps-map" role="region" aria-label="Map of resale prices by block"></div>
-    <div class="map-legend" id="rps-mapLegend"></div>
-    <p class="sub" style="font-size:12px;margin:2px 0 6px">Each dot is an HDB block with at least one resale in the latest 12 months. Tap or click a dot for its prices by flat type.</p>
+  <div class="chart-card" id="rpe-mapCard">
+    <h2 id="rpe-mapTitle">Resale prices by block</h2>
+    <p class="sub" id="rpe-mapSub"></p>
+    <div class="map-bar"><label>Year <select id="rpe-mapYear"></select></label></div>
+    <div id="rpe-map" role="region" aria-label="Map of resale prices by block"></div>
+    <div class="map-legend" id="rpe-mapLegend"></div>
+    <p class="sub" style="font-size:12px;margin:2px 0 6px">Each dot is an HDB block with at least one resale in the chosen year. Tap or click a dot for its prices by flat type. Block map available from 2017.</p>
   </div>
 
-  <div id="rps-results"></div>
+  <div id="rpe-results"></div>
 </main>
 
 <footer>
@@ -810,22 +814,19 @@ const TYPES = ["1-room", "2-room", "3-room", "4-room", "5-room", "Executive", "M
 const COLOR = { "1-room": "var(--s7)", "2-room": "var(--s1)", "3-room": "var(--s2)", "4-room": "var(--s3)", "5-room": "var(--s4)", "Executive": "var(--s6)", "Multi-generation": "var(--s5)" };
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-let data = null, yearly = [], periodRows = [], streetRows = [], lastYear = "", lastMonth = 12;
+let data = null, yearly = [], streetRows = [], lastYear = "", lastMonth = 12;
 const hidden = new Set();
 let chartView = "range";
-const CAP = { range: "The solid line represents the median resale price for each flat type in the town that month. The shaded band shows the range of resale prices for all transactions that month.", median: "The solid line represents the median resale price for each flat type in the town that month." };
+const CAP = { range: "The solid line represents the median resale price for each flat type in the town that year. The shaded band shows the range of resale prices for all transactions that year.", median: "The solid line represents the median resale price for each flat type in the town that year." };
 const $ = id => document.getElementById(id);
 const fmt = n => n == null ? '<span class="na">–</span>' : "$" + n.toLocaleString("en-SG");
 const short = n => n == null ? "–" : n === 0 ? "$0" : n >= 1e6 ? "$" + (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1000) + "k";
 const monthName = l => { const [y, m] = l.split("-"); return `${MONTHS[+m - 1]} ${y}`; };
 const typeOrder = t => { const i = TYPES.indexOf(t); return i < 0 ? 99 : i; };
+const yearLabel = y => y === lastYear && lastMonth < 12 ? `${y} (Jan–${MONTHS[lastMonth - 1]})` : y;
+
 // Data files are refreshed monthly by GitHub Actions in angbinmarist/hdb-resale-data
 const DATA_SOURCES = ["https://angbinmarist.github.io/hdb-resale-data/data/", "https://raw.githubusercontent.com/angbinmarist/hdb-resale-data/main/data/"];
-let BLOCKS_RAW = null;
-const ym = i => data.months[+i - 1];                       // chart index 1..12 -> "YYYY-MM"
-const yearLabel = () => `${monthName(data.from)} – ${monthName(data.to)}`;
-const mLabel = i => monthName(ym(i));
-const axisLabel = i => { const [y, m] = ym(i).split("-"); return `${MONTHS[+m - 1]} ${y.slice(2)}`; };
 async function fetchJSON(name) {
   const v = new Date().toISOString().slice(0, 10);          // refresh browser cache daily
   let lastErr;
@@ -835,41 +836,65 @@ async function fetchJSON(name) {
   }
   throw lastErr;
 }
-
+const loadedTowns = new Map(), streetIdx = new Map();
+function ensureTown(t) {
+  if (!loadedTowns.has(t)) loadedTowns.set(t, fetchJSON("full/towns/" + data.townFiles[t] + ".json").then(td => {
+    const ti = data.towns.indexOf(t);
+    const sg = td.streets.map(s => { if (!streetIdx.has(s)) { streetIdx.set(s, data.streets.length); data.streets.push(s); } return streetIdx.get(s); });
+    // street: [year, type, street, sales, min, median, max]
+    td.street.forEach(r => streetRows.push({ town: t, year: String(r[0]), type: data.types[r[1]], street: data.streets[sg[r[2]]], n: r[3], min: r[4], med: r[5], max: r[6] }));
+    // blocks: [lat, lon, block, street, postal]; rows: [block, year-2017, type, sales, median, min, max, m2]; by: [block, year-2017, sales, $/m2]
+    const off = BD.blocks.length;
+    td.blocks.forEach(b => BD.blocks.push([b[0], b[1], b[2], sg[b[3]], ti, b[4]]));
+    td.rows.forEach(r => { const k = r[0] + off; (BD.byBlock[k] ||= []).push([k, r[1], r[2], r[3], r[4], r[5], r[6], r[7]]); });
+    td.by.forEach(r => { const k = r[0] + off; BD.psm[k + "|" + r[1]] = [k, r[1], r[2], r[3]]; });
+  }).catch(e => { loadedTowns.delete(t); throw e; }));
+  return loadedTowns.get(t);
+}
 async function load() {
-  $("rps-status").textContent = "Loading the latest resale data…";
-  try { [data, BLOCKS_RAW] = await Promise.all([fetchJSON("resale-simple.json"), fetchJSON("blocks-simple.json")]); }
-  catch (e) { $("rps-status").textContent = "Sorry, the resale data could not be loaded right now. Please refresh the page or try again later."; return; }
-  const T = data.towns, TY = data.types, ST = data.streets;
-  // monthly: [town, month, type, sales, min, p25, median, p75, max, median m2] ("year" field holds the month number for the chart)
-  yearly = data.monthly.map(r => ({ town: T[r[0]], year: String(r[1] + 1), type: TY[r[2]], n: r[3], min: r[4], p25: r[5], med: r[6], p75: r[7], max: r[8], sqm: r[9] }));
-  // period (whole 12 months): [town, type, sales, min, median, max, median m2]
-  periodRows = data.period.map(r => ({ town: T[r[0]], type: TY[r[1]], n: r[2], min: r[3], med: r[4], max: r[5], sqm: r[6] }));
-  // street (whole period): [town, type, street, sales, min, median, max]
-  streetRows = data.street.map(r => ({ town: T[r[0]], type: TY[r[1]], street: ST[r[2]], n: r[3], min: r[4], med: r[5], max: r[6] }));
+  $("rpe-status").textContent = "Loading the latest resale data…";
+  try { data = await fetchJSON("full/summary.json"); }
+  catch (e) { $("rpe-status").textContent = "Sorry, the resale data could not be loaded right now. Please refresh the page or try again later."; return; }
+  const T = data.towns, TY = data.types;
+  data.streets = [];
+  // yearly: [town, year, type, sales, min, p25, median, p75, max, median sqm]
+  yearly = data.yearly.map(r => ({ town: T[r[0]], year: String(r[1]), type: TY[r[2]], n: r[3], min: r[4], p25: r[5], med: r[6], p75: r[7], max: r[8], sqm: r[9] }));
   lastYear = data.to.slice(0, 4); lastMonth = +data.to.slice(5, 7);
-  $("rps-status").textContent = `${data.total.toLocaleString("en-SG")} resale transactions from ${monthName(data.from)} to ${monthName(data.to)} · ${T.length} towns · ${new Set(streetRows.map(r => r.street)).size.toLocaleString("en-SG")} streets`;
-  $("rps-town").innerHTML = T.map(t => `<option>${t}</option>`).join("");
+  $("rpe-status").textContent = `${data.total.toLocaleString("en-SG")} resale transactions from ${monthName(data.from)} to ${monthName(data.to)} · ${T.length} towns · ${data.streetCount.toLocaleString("en-SG")} streets`;
+  $("rpe-town").innerHTML = T.map(t => `<option>${t}</option>`).join("");
+  if (lastMonth < 12) $("rpe-ytd").textContent = `* ${lastYear} covers Jan to ${MONTHS[lastMonth - 1]} only.`;
   initMap();
-  refreshSubFilters(); render();
+  refreshSubFilters();
+  await showTown();
+}
+async function showTown() {
+  const t = $("rpe-town").value;
+  render();                                     // summary + chart straight away
+  if (!loadedTowns.has(t)) $("rpe-results").innerHTML = `<p class="sub">Loading street and block details for ${t}…</p>`;
+  try { await ensureTown(t); } catch (e) { $("rpe-results").innerHTML = `<p class="sub">Street and block details for ${t} could not be loaded. Please refresh the page.</p>`; return; }
+  if ($("rpe-town").value === t) render();
 }
 
 function refreshSubFilters() {
-  const keepR = $("rps-room").value;
-  const types = [...new Set(periodRows.filter(r => r.town === $("rps-town").value).map(r => r.type))].sort((a, b) => typeOrder(a) - typeOrder(b));
-  $("rps-room").innerHTML = `<option value="">All flat types</option>` + types.map(t => `<option>${t}</option>`).join("");
-  if (types.includes(keepR)) $("rps-room").value = keepR;
+  const inTown = yearly.filter(r => r.town === $("rpe-town").value);
+  const keepY = $("rpe-year").value, keepR = $("rpe-room").value;
+  const years = [...new Set(inTown.map(r => r.year))].sort().reverse();
+  const types = [...new Set(inTown.map(r => r.type))].sort((a, b) => typeOrder(a) - typeOrder(b));
+  $("rpe-year").innerHTML = `<option value="">All years</option>` + years.map(y => `<option value="${y}">${yearLabel(y)}</option>`).join("");
+  $("rpe-room").innerHTML = `<option value="">All flat types</option>` + types.map(t => `<option>${t}</option>`).join("");
+  if (years.includes(keepY)) $("rpe-year").value = keepY;
+  if (types.includes(keepR)) $("rpe-room").value = keepR;
 }
 
 function render() {
-  $("rps-tip").style.display = "none";
-  const t = $("rps-town").value, rm = $("rps-room").value;
+  $("rpe-tip").style.display = "none";
+  const t = $("rpe-town").value, y = $("rpe-year").value, rm = $("rpe-room").value;
   const agg = yearly.filter(r => r.town === t && (!rm || r.type === rm));
-  const sum = periodRows.filter(r => r.town === t && (!rm || r.type === rm)).sort((a, b) => typeOrder(a.type) - typeOrder(b.type));
-  const det = streetRows.filter(r => r.town === t && (!rm || r.type === rm)).sort((a, b) => a.street.localeCompare(b.street) || typeOrder(a.type) - typeOrder(b.type));
+  const strs = streetRows.filter(r => r.town === t && (!rm || r.type === rm));
 
-  // Summary tiles: whole Jan–Oct period
-  $("rps-summary").innerHTML = sum.map(a => `
+  // Summary: latest year in this town
+  const ly = agg.map(a => a.year).sort().pop();
+  $("rpe-summary").innerHTML = agg.filter(a => a.year === ly).sort((a, b) => typeOrder(a.type) - typeOrder(b.type)).map(a => `
     <div class="tile">
       <div class="k"><span class="swatch" style="background:${COLOR[a.type]}"></span>${a.type}</div>
       <div class="v">${fmt(a.med)} <small>median</small></div>
@@ -879,22 +904,28 @@ function render() {
   drawChart(t, agg);
   drawMap(true);
 
-  const nSt = new Set(det.map(r => r.street)).size, total = sum.reduce((x, a) => x + a.n, 0);
-  let last = "";
-  $("rps-results").innerHTML = sum.length ? `<div class="year">
-      <h3>${yearLabel()} · ${total.toLocaleString("en-SG")} transaction${total > 1 ? "s" : ""}</h3>
-      <div class="tbl"><table class="sum"><thead><tr><th>Flat type</th><th class="num">Transactions</th><th class="num">Lowest price</th><th class="num">Median price</th><th class="num">Highest price</th></tr></thead><tbody>
+  // Tables grouped by year
+  const years = [...new Set(agg.map(a => a.year))].filter(v => !y || v === y).sort().reverse();
+  $("rpe-results").innerHTML = years.length ? years.map(yr => {
+    const sum = agg.filter(a => a.year === yr).sort((a, b) => typeOrder(a.type) - typeOrder(b.type));
+    const det = strs.filter(r => r.year === yr).sort((a, b) => a.street.localeCompare(b.street) || typeOrder(a.type) - typeOrder(b.type));
+    const nSt = new Set(det.map(r => r.street)).size;
+    const total = sum.reduce((s, a) => s + a.n, 0);
+    let last = "";
+    return `<div class="year">
+      <h3>${yearLabel(yr)} · ${total.toLocaleString("en-SG")} sale${total > 1 ? "s" : ""}</h3>
+      <div class="tbl"><table class="sum"><thead><tr><th>Flat type</th><th class="num">Sales</th><th class="num">Lowest price</th><th class="num">Median price</th><th class="num">Highest price</th></tr></thead><tbody>
         ${sum.map(a => `<tr><td><span class="swatch" style="background:${COLOR[a.type]};margin-right:8px"></span>${a.type}<div style="font-size:12px;color:var(--muted);margin-left:18px">${a.sqm} m²</div></td>
           <td class="num">${a.n.toLocaleString("en-SG")}</td><td class="num">${fmt(a.min)}</td><td class="num"><b>${fmt(a.med)}</b></td><td class="num">${fmt(a.max)}</td></tr>`).join("")}
       </tbody></table></div>
-      <details><summary>Show the ${nSt} street${nSt > 1 ? "s" : ""} with resales in ${t}</summary>
-        <div class="tbl"><table class="proj"><thead><tr><th>Street</th><th>Flat type</th><th class="num">Transactions</th><th class="num">Median price</th><th class="num">Price range</th></tr></thead><tbody>
+      <details${y ? " open" : ""}><summary>Show the ${nSt} street${nSt > 1 ? "s" : ""} with resales in ${t} in ${yearLabel(yr)}</summary>
+        <div class="tbl"><table class="proj"><thead><tr><th>Street</th><th>Flat type</th><th class="num">Sales</th><th class="num">Median price</th><th class="num">Price range</th></tr></thead><tbody>
         ${det.map(r => { const head = r.street !== last; last = r.street;
           return `<tr><td class="pname">${head ? r.street : ""}</td>
             <td>${r.type}</td><td class="num">${r.n}</td><td class="num">${fmt(r.med)}</td><td class="num">${r.n > 1 ? `${fmt(r.min)} – ${fmt(r.max)}` : '<span class="na">single sale</span>'}</td></tr>`; }).join("")}
         </tbody></table></div>
       </details>
-    </div>` : `<p>No resales for this selection.</p>`;
+    </div>`; }).join("") : `<p>No resales for this selection.</p>`;
 }
 
 // ---------- Chart: median line + middle-half band per flat type, by year ----------
@@ -904,13 +935,13 @@ function niceStep(range, target) {
 }
 
 function drawChart(town, agg) {
-  const svg = $("rps-chart"), tip = $("rps-tip");
+  const svg = $("rpe-chart"), tip = $("rpe-tip");
   const types = [...new Set(agg.map(a => a.type))].sort((a, b) => typeOrder(a) - typeOrder(b));
-  $("rps-chartTitle").textContent = `Monthly resale prices in ${town}, ${yearLabel()}`;
-  $("rps-legend").innerHTML = types.length > 1 ? types.map(r => `
+  $("rpe-chartTitle").textContent = `Resale price trend in ${town}`;
+  $("rpe-legend").innerHTML = types.length > 1 ? types.map(r => `
     <button type="button" class="${hidden.has(r) ? "off" : ""}" data-room="${r}" aria-pressed="${!hidden.has(r)}">
       <span class="swatch" style="background:${COLOR[r]}"></span>${r}</button>`).join("") : "";
-  $("rps-legend").querySelectorAll("button").forEach(b => b.onclick = () => { const r = b.dataset.room; hidden.has(r) ? hidden.delete(r) : hidden.add(r); render(); });
+  $("rpe-legend").querySelectorAll("button").forEach(b => b.onclick = () => { const r = b.dataset.room; hidden.has(r) ? hidden.delete(r) : hidden.add(r); render(); });
 
   const shown = types.filter(r => !hidden.has(r) || types.length === 1);
   const pts = agg.filter(a => shown.includes(a.type));
@@ -918,11 +949,11 @@ function drawChart(town, agg) {
   const yearsAll = agg.map(a => +a.year), y0 = Math.min(...yearsAll), y1 = Math.max(...yearsAll);
   const years = []; for (let v = y0; v <= y1; v++) years.push(v);
 
-  const cw = $("rps-chartWrap").clientWidth || 900, mob = cw < 560;
+  const cw = $("rpe-chartWrap").clientWidth || 900, mob = cw < 560;
   const W = Math.max(300, cw), H = mob ? 300 : 380, M = mob ? { l: 46, r: 74, t: 12, b: 30 } : { l: 64, r: 120, t: 14, b: 34 };
   const iw = W - M.l - M.r, ih = H - M.t - M.b;
   const showRange = chartView === "range";
-  $("rps-cap").textContent = CAP[chartView];
+  $("rpe-cap").textContent = CAP[chartView];
   const vals = pts.flatMap(a => showRange ? [a.min, a.max] : [a.med]);
   let vMin = vals.length ? Math.min(...vals) : 0, vMax = vals.length ? Math.max(...vals) : 1;
   const step = niceStep((vMax - vMin) || vMax || 1, 5);
@@ -936,9 +967,9 @@ function drawChart(town, agg) {
     g += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
     g += `<text x="${M.l - 8}" y="${y(v) + 4}" text-anchor="end">${short(v)}</text>`;
   }
-  const every = mob ? 3 : 1, lastI = years.length - 1;
+  const every = Math.ceil(years.length / (mob ? 5 : 10)), lastI = years.length - 1;
   years.forEach((yr, i) => { if ((i % every === 0 && (i === lastI || lastI - i >= every)) || i === lastI)
-    g += `<text x="${x(yr)}" y="${H - 10}" text-anchor="middle">${axisLabel(yr)}</text>`; });
+    g += `<text x="${x(yr)}" y="${H - 10}" text-anchor="middle">${String(yr) === lastYear && lastMonth < 12 ? yr + "*" : yr}</text>`; });
   g += `<line x1="${M.l}" x2="${W - M.r}" y1="${M.t + ih}" y2="${M.t + ih}" stroke="var(--line)" stroke-width="1"/>`;
 
   const ends = [];
@@ -962,23 +993,23 @@ function drawChart(town, agg) {
   const gap = mob ? 13 : 15; for (let i = 1; i < ends.length; i++) if (ends[i].ty - ends[i - 1].ty < gap) ends[i].ty = ends[i - 1].ty + gap;
   ends.forEach(l => g += `<text class="lbl" x="${x(l.yr) + (mob ? 7 : 10)}" y="${l.ty + 4}">${mob ? l.type.replace("Multi-generation", "Multi-gen.").replace("Executive", "Exec") : l.type}</text>`);
 
-  g += `<line id="rps-xh" y1="${M.t}" y2="${M.t + ih}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
-  g += `<rect id="rps-hit" x="${M.l - 10}" y="${M.t}" width="${iw + 20}" height="${ih}" fill="transparent"/>`;
+  g += `<line id="rpe-xh" y1="${M.t}" y2="${M.t + ih}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  g += `<rect id="rpe-hit" x="${M.l - 10}" y="${M.t}" width="${iw + 20}" height="${ih}" fill="transparent"/>`;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = g;
 
-  const hit = svg.querySelector("#rps-hit"), xh = svg.querySelector("#rps-xh");
+  const hit = svg.querySelector("#rpe-hit"), xh = svg.querySelector("#rpe-xh");
   const move = ev => {
     const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
     const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
     const yr = years.reduce((a, b) => Math.abs(x(b) - loc.x) < Math.abs(x(a) - loc.x) ? b : a, years[0]);
     const recs = pts.filter(a => +a.year === yr).sort((a, b) => typeOrder(a.type) - typeOrder(b.type));
     xh.setAttribute("x1", x(yr)); xh.setAttribute("x2", x(yr)); xh.setAttribute("visibility", "visible");
-    tip.innerHTML = `<b>${mLabel(yr)}</b>` + (recs.length ? recs.map(a =>
+    tip.innerHTML = `<b>${yearLabel(String(yr))}</b>` + (recs.length ? recs.map(a =>
       `<div class="row"><span class="swatch" style="background:${COLOR[a.type]}"></span>${a.type}<span>${fmt(a.med)} <span class="tr">${showRange ? short(a.min) + " – " + short(a.max) + " · " : ""}${a.n.toLocaleString("en-SG")} transaction${a.n > 1 ? "s" : ""}</span></span></div>`).join("")
-      : `<div class="row">No resales this month</div>`);
+      : `<div class="row">No resales this year</div>`);
     tip.style.display = "block";
-    const wrap = $("rps-chartWrap").getBoundingClientRect(), px = (x(yr) / W) * wrap.width, tw = tip.offsetWidth;
+    const wrap = $("rpe-chartWrap").getBoundingClientRect(), px = (x(yr) / W) * wrap.width, tw = tip.offsetWidth;
     if (mob) { tip.style.left = Math.max(0, Math.min(px - tw / 2, wrap.width - tw)) + "px"; tip.style.top = (H + 4) + "px"; }
     else { tip.style.left = (px + 12 + tw > wrap.width ? Math.max(px - tw - 12, 0) : px + 12) + "px"; tip.style.top = "10px"; }
   };
@@ -994,25 +1025,22 @@ let BD = null, map = null, layer = null, mapTown = "";
 const RAMP = ["#b7d3f6", "#6da7ec", "#2a78d6", "#1c5cab", "#0d366b"];
 const fmtM2 = n => "$" + Math.round(n).toLocaleString("en-SG") + " per m²";
 function initMap() {
-  BD = BLOCKS_RAW;
-  const years = []; BD.rows.forEach(r => years[r[1]] = 1);
-  const ys = years.map((_, i) => BD.base + i).filter((_, i) => years[i]).reverse();
-  $("rps-mapYear").innerHTML = ys.map(y => `<option value="${y}">${yearLabel(String(y))}</option>`).join("");
-  $("rps-mapYear").addEventListener("change", () => drawMap(true));
-  BD.byBlock = {}; BD.rows.forEach(r => { (BD.byBlock[r[0]] ||= []).push(r); });
-  BD.psm = {}; BD.by.forEach(r => { BD.psm[r[0] + "|" + r[1]] = r; });
-  if (typeof L === "undefined") { $("rps-map").innerHTML = '<p class="sub" style="padding:12px">Map could not load.</p>'; return; }
-  map = L.map("rps-map", { scrollWheelZoom: false, minZoom: 11, maxZoom: 19, maxBounds: [[1.13, 103.55], [1.50, 104.15]] }).setView([1.3521, 103.8198], 12);
+  BD = { base: data.mapFrom, blocks: [], byBlock: {}, psm: {} };
+  const ys = []; for (let y = +lastYear; y >= data.mapFrom; y--) ys.push(y);
+  $("rpe-mapYear").innerHTML = ys.map(y => `<option value="${y}">${yearLabel(String(y))}</option>`).join("");
+  $("rpe-mapYear").addEventListener("change", () => drawMap(true));
+  if (typeof L === "undefined") { $("rpe-map").innerHTML = '<p class="sub" style="padding:12px">Map could not load.</p>'; return; }
+  map = L.map("rpe-map", { scrollWheelZoom: false, minZoom: 11, maxZoom: 19, maxBounds: [[1.13, 103.55], [1.50, 104.15]] }).setView([1.3521, 103.8198], 12);
   L.tileLayer("https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png", { detectRetina: true, minZoom: 11, maxZoom: 19,
     attribution: '<img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" style="height:20px;width:20px;vertical-align:middle"/>&nbsp;<a href="https://www.onemap.gov.sg/" target="_blank" rel="noopener noreferrer">OneMap</a>&nbsp;&copy;&nbsp;contributors&nbsp;&#124;&nbsp;<a href="https://www.sla.gov.sg/" target="_blank" rel="noopener noreferrer">Singapore Land Authority</a>' }).addTo(map);
   layer = L.layerGroup().addTo(map);
 }
 function drawMap(keepView) {
   if (!BD) return;
-  const town = $("rps-town").value, rm = $("rps-room").value, yr = +$("rps-mapYear").value, yi = yr - BD.base;
+  const town = $("rpe-town").value, rm = $("rpe-room").value, yr = +$("rpe-mapYear").value, yi = yr - BD.base;
   const ti = data.towns.indexOf(town), tyi = rm ? data.types.indexOf(rm) : -1;
-  $("rps-mapTitle").textContent = `Resale prices by block in ${town}`;
-  $("rps-mapSub").textContent = rm ? `Dot colour shows each block's median ${rm} resale price in ${yearLabel(String(yr))}.`
+  $("rpe-mapTitle").textContent = `Resale prices by block in ${town}`;
+  $("rpe-mapSub").textContent = rm ? `Dot colour shows each block's median ${rm} resale price in ${yearLabel(String(yr))}.`
     : `Dot colour shows each block's median price per m² in ${yearLabel(String(yr))}, which compares blocks fairly across flat sizes. Pick a flat type above to see actual prices.`;
   const pts = [];
   BD.blocks.forEach((b, i) => {
@@ -1027,13 +1055,13 @@ function drawMap(keepView) {
   const cuts = []; for (let j = 1; j < k; j++) cuts.push(sorted[Math.floor(j * sorted.length / k)]);
   const bin = v => { let j = 0; while (j < cuts.length && v >= cuts[j]) j++; return j; };
   const lab = v => rm ? short(v) : "$" + Math.round(v).toLocaleString("en-SG");
-  $("rps-mapLegend").innerHTML = pts.length ? `<span>${rm ? "Median price" : "Median $ per m²"}:</span>` + RAMP.map((c, j) => {
+  $("rpe-mapLegend").innerHTML = pts.length ? `<span>${rm ? "Median price" : "Median $ per m²"}:</span>` + RAMP.map((c, j) => {
       const lo = j === 0 ? sorted[0] : cuts[j - 1], hi = j === k - 1 ? sorted[sorted.length - 1] : cuts[j];
       return lo == null ? "" : `<span class="bin"><span class="dot" style="background:${c}"></span>${lab(lo)}${hi !== lo ? "–" + lab(hi) : ""}</span>`; }).join("")
     + `<span>· ${pts.length} block${pts.length > 1 ? "s" : ""}</span>` : `<span>No resales with a mapped block for this selection.</span>`;
   if (!map) return;
   layer.clearLayers();
-  const mob = $("rps-map").clientWidth < 560;
+  const mob = $("rpe-map").clientWidth < 560;
   pts.sort((a, b) => a.v - b.v).forEach(p => {
     const m = L.circleMarker([p.b[0], p.b[1]], { radius: mob ? 4.5 : 6.5, color: "#fff", weight: mob ? 1 : 1.5, fillColor: RAMP[bin(p.v)], fillOpacity: 0.95 });
     const street = data.streets[p.b[3]];
@@ -1051,18 +1079,18 @@ function drawMap(keepView) {
   });
   if (!keepView || mapTown !== town) {
     const all = BD.blocks.filter(b => b[4] === ti);
-    if (all.length) map.fitBounds(L.latLngBounds(all.map(b => [b[0], b[1]])), { padding: mob ? [6, 6] : [20, 20], maxZoom: 16 });
-    mapTown = town;
+    if (all.length) { map.fitBounds(L.latLngBounds(all.map(b => [b[0], b[1]])), { padding: mob ? [6, 6] : [20, 20], maxZoom: 16 }); mapTown = town; }
   }
 }
 
-document.querySelectorAll("#hdb-rps .view-toggle button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#hdb-rpe .view-toggle button").forEach(b => b.addEventListener("click", () => {
   chartView = b.dataset.view;
-  document.querySelectorAll("#hdb-rps .view-toggle button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("#hdb-rpe .view-toggle button").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 }));
-$("rps-town").addEventListener("change", () => { $("rps-room").value = ""; hidden.clear(); refreshSubFilters(); render(); });
-$("rps-room").addEventListener("change", render);
+$("rpe-town").addEventListener("change", () => { $("rpe-year").value = ""; $("rpe-room").value = ""; hidden.clear(); refreshSubFilters(); showTown(); });
+$("rpe-year").addEventListener("change", () => { const v = $("rpe-year").value; if (v && [...$("rpe-mapYear").options].some(o => o.value === v)) $("rpe-mapYear").value = v; render(); });
+$("rpe-room").addEventListener("change", render);
 let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { render(); if (map) map.invalidateSize(); }, 150); });
 load();
 </script>

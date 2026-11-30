@@ -20,7 +20,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download and rebuild data
+      - name: Install pandas
+        run: pip install pandas
+
+      - name: Download, save and rebuild data
         env:
           ONEMAP_EMAIL: ${{ secrets.ONEMAP_EMAIL }}
           ONEMAP_PASSWORD: ${{ secrets.ONEMAP_PASSWORD }}

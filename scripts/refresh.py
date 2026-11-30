@@ -1,10 +1,13 @@
-"""Monthly refresh for the Resale Price Simple Explorer.
+"""Monthly refresh for the HDB resale price explorers.
 
-Downloads HDB resale transactions from data.gov.sg, keeps the latest 12
-complete months, and writes the two data files the web page reads:
-
-  data/resale-simple.json   prices by town, flat type, month and street
-  data/blocks-simple.json   prices by block, with map locations
+1. Downloads HDB resale transactions since Jan 2017 from data.gov.sg and
+   saves them, one compressed file per month, in data/raw/monthly/.
+   Older transactions (1990-2016) are saved once in data/raw/*.csv.gz.
+2. Builds the data the web pages read:
+   data/full/summary.json         every town, year and flat type since 1990
+   data/full/towns/<town>.json    streets and block map for one town
+   data/resale-simple.json        latest 12 complete months (simple page)
+   data/blocks-simple.json        block map for the latest 12 months
 
 Block locations are cached in data/geocode.json. Blocks not seen before
 are looked up on OneMap, and a result is only accepted when both the block
@@ -131,101 +134,158 @@ def onemap_lookup(blk, street):
     return [round(float(x["LATITUDE"]), 6), round(float(x["LONGITUDE"]), 6), None if pc in (None, "", "NIL") else pc]
 
 
+
+def write_gz_csv(path, header, rows):
+    """Deterministic gzip (no timestamp) so an unchanged month gives identical bytes."""
+    import gzip
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(header)
+    w.writerows(rows)
+    data = buf.getvalue().encode("utf-8")
+    if os.path.exists(path):
+        with gzip.open(path, "rb") as f:
+            if f.read() == data:
+                return False
+    with open(path, "wb") as fo, gzip.GzipFile(filename="", mode="wb", fileobj=fo, mtime=0, compresslevel=9) as gz:
+        gz.write(data)
+    return True
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
 def main():
+    import glob
+    import pandas as pd
     sgt = datetime.now(timezone.utc) + timedelta(hours=8)
     this_month = sgt.strftime("%Y-%m")
-    print(f"Downloading resale data (today in Singapore: {sgt:%Y-%m-%d}) ...")
-    rows = list(csv.DictReader(io.StringIO(download_csv())))
-    print(f"  {len(rows):,} transactions since 2017")
+    raw_dir = os.path.join(DATA, "raw")
+    mon_dir = os.path.join(raw_dir, "monthly")
+    os.makedirs(mon_dir, exist_ok=True)
 
-    # latest 12 COMPLETE months: exclude the current calendar month in Singapore
-    months = sorted({r["month"] for r in rows if r["month"] < this_month})
-    window = months[-12:]
-    if len(window) < 12:
-        raise RuntimeError("fewer than 12 complete months in the data")
-    keep = set(window)
-    rows = [r for r in rows if r["month"] in keep]
-    print(f"  window {window[0]} to {window[-1]}: {len(rows):,} transactions")
+    # ---------- 1. download and save the latest transactions ----------
+    print(f"Downloading resale data since 2017 (today in Singapore: {sgt:%Y-%m-%d}) ...")
+    text = download_csv()
+    reader = csv.reader(io.StringIO(text))
+    header = next(reader)
+    mi = header.index("month")
+    by_month = {}
+    for r in reader:
+        if r and r[mi] < this_month:          # complete months only
+            by_month.setdefault(r[mi], []).append(r)
+    changed = 0
+    for m, rs in by_month.items():
+        rs.sort()
+        changed += write_gz_csv(os.path.join(mon_dir, f"{m}.csv.gz"), header, rs)
+    print(f"  {sum(map(len, by_month.values())):,} transactions, {len(by_month)} months ({min(by_month)} to {max(by_month)}); {changed} month file(s) new or updated")
 
-    # ---------- block locations ----------
+    # ---------- 2. load the full saved history ----------
+    cols = ["month", "town", "flat_type", "block", "street_name", "floor_area_sqm", "resale_price"]
+    files = sorted(glob.glob(os.path.join(raw_dir, "*.csv.gz"))) + sorted(glob.glob(os.path.join(mon_dir, "*.csv.gz")))
+    df = pd.concat([pd.read_csv(f, usecols=cols, dtype=str) for f in files], ignore_index=True)
+    df = df[df.month < this_month]
+    df["price"] = df.resale_price.astype(float)
+    df["sqm"] = df.floor_area_sqm.astype(float)
+    df["t"] = df.flat_type.str.upper().map(TYPE_OF)
+    df = df[df.t.notna()].copy()
+    df["t"] = df.t.astype(int)
+    df["town"] = df.town.str.title()
+    df["street"] = df.street_name.map(lambda x: string.capwords(x.lower()))
+    df["year"] = df.month.str[:4].astype(int)
+    df["key"] = df.block + "|" + df.street_name
+    print(f"  full history: {len(df):,} transactions, {df.month.min()} to {df.month.max()}")
+
+    # ---------- 3. block locations for map years (2017 onwards) ----------
     gpath = os.path.join(DATA, "geocode.json")
     geo = json.load(open(gpath)) if os.path.exists(gpath) else {}
-    new_keys = sorted({f"{r['block']}|{r['street_name']}" for r in rows} - set(geo))
+    recent = df[df.year >= 2017]
+    new_keys = sorted(set(recent.key.unique()) - set(geo))
     print(f"  {len(new_keys)} block(s) not seen before")
     for k in new_keys:
         blk, st = k.split("|", 1)
         try:
             geo[k] = onemap_lookup(blk, st)
         except AuthError as e:
-            # leave the remaining new blocks uncached so they are retried next month
             print(f"  WARNING: {e}. {len(new_keys) - new_keys.index(k)} new block(s) left off the map this month.", file=sys.stderr)
             break
         print(f"    {k} -> {geo[k]}")
     json.dump(geo, open(gpath, "w"), separators=(",", ":"), sort_keys=True)
 
-    # ---------- shape rows ----------
-    tx = []
-    for r in rows:
-        t = TYPE_OF.get(r["flat_type"].upper())
-        if t is None:
-            continue
-        tx.append({"town": r["town"].title(), "type": t, "street": string.capwords(r["street_name"].lower()),
-                   "key": f"{r['block']}|{r['street_name']}", "block": r["block"], "m": window.index(r["month"]),
-                   "price": float(r["resale_price"]), "sqm": float(r["floor_area_sqm"])})
-    towns = sorted({x["town"] for x in tx})
-    streets = sorted({x["street"] for x in tx})
+    def agg(d, keys, quart=False):
+        g = d.groupby(keys)
+        a = g.price.agg(["size", "min", "median", "max"])
+        if quart:
+            a["p25"] = g.price.quantile(.25)
+            a["p75"] = g.price.quantile(.75)
+        a["sqm"] = g.sqm.median()
+        return a
+
+    # ---------- 4. full-history explorer ----------
+    towns = sorted(df.town.unique())
     ti = {t: i for i, t in enumerate(towns)}
-    si = {s: i for i, s in enumerate(streets)}
+    full_dir = os.path.join(DATA, "full")
+    town_dir = os.path.join(full_dir, "towns")
+    os.makedirs(town_dir, exist_ok=True)
+    yearly = [[ti[t], int(y), int(ty), int(r["size"]), int(r["min"]), round(r.p25), round(r["median"]), round(r.p75), int(r["max"]), round(r.sqm)]
+              for (t, y, ty), r in agg(df, ["town", "year", "t"], quart=True).iterrows()]
+    summary = {"generated": sgt.strftime("%Y-%m-%d"), "from": df.month.min(), "to": df.month.max(), "total": int(len(df)),
+               "towns": towns, "types": TYPES, "streetCount": int(df.street.nunique()), "mapFrom": 2017,
+               "townFiles": {t: slug(t) for t in towns}, "yearly": yearly}
+    json.dump(summary, open(os.path.join(full_dir, "summary.json"), "w"), separators=(",", ":"))
+    for t in towns:
+        d = df[df.town == t]
+        streets = sorted(d.street.unique())
+        si = {s: i for i, s in enumerate(streets)}
+        street_rows = [[int(y), int(ty), si[s], int(r["size"]), int(r["min"]), round(r["median"]), int(r["max"])]
+                       for (y, ty, s), r in agg(d, ["year", "t", "street"]).iterrows()]
+        dr = d[d.year >= 2017]
+        blocks, bi = [], {}
+        for k, blk, s in dr[["key", "block", "street"]].drop_duplicates("key").itertuples(index=False):
+            if geo.get(k):
+                lat, lon, pc = geo[k]
+                bi[k] = len(blocks)
+                blocks.append([lat, lon, blk, si[s], pc])
+        dm = dr[dr.key.isin(bi)]
+        rows = [[bi[k], int(y) - 2017, int(ty), int(r["size"]), round(r["median"]), int(r["min"]), int(r["max"]), round(r.sqm)]
+                for (k, y, ty), r in agg(dm, ["key", "year", "t"]).iterrows()]
+        psm = (dm.price / dm.sqm).groupby([dm.key, dm.year])
+        by = [[bi[k], int(y) - 2017, int(n), round(v)] for ((k, y), v), n in zip(psm.median().items(), psm.size())]
+        json.dump({"town": t, "streets": streets, "street": street_rows, "blocks": blocks, "rows": rows, "by": by},
+                  open(os.path.join(town_dir, slug(t) + ".json"), "w"), separators=(",", ":"))
+    print(f"  full explorer: {len(towns)} towns, {len(yearly):,} town/year/type rows")
 
-    def group(keyf):
-        g = {}
-        for x in tx:
-            g.setdefault(keyf(x), []).append(x)
-        return g
-
-    def stats(xs):
-        p = sorted(x["price"] for x in xs)
-        return len(p), int(p[0]), round(pct(p, .25)), round(median(p)), round(pct(p, .75)), int(p[-1]), round(median(x["sqm"] for x in xs))
-
-    monthly = []
-    for (t, m, ty), xs in sorted(group(lambda x: (x["town"], x["m"], x["type"])).items()):
-        n, mn, p25, med, p75, mx, sqm = stats(xs)
-        monthly.append([ti[t], m, ty, n, mn, p25, med, p75, mx, sqm])
-    period = []
-    for (t, ty), xs in sorted(group(lambda x: (x["town"], x["type"])).items()):
-        n, mn, _, med, _, mx, sqm = stats(xs)
-        period.append([ti[t], ty, n, mn, med, mx, sqm])
-    street = []
-    for (t, ty, s), xs in sorted(group(lambda x: (x["town"], x["type"], x["street"])).items()):
-        n, mn, _, med, _, mx, _ = stats(xs)
-        street.append([ti[t], ty, si[s], n, mn, med, mx])
-
-    out = {"generated": sgt.strftime("%Y-%m-%d"), "from": window[0], "to": window[-1], "months": window,
-           "total": len(tx), "towns": towns, "types": TYPES, "streets": streets,
-           "monthly": monthly, "period": period, "street": street}
-    json.dump(out, open(os.path.join(DATA, "resale-simple.json"), "w"), separators=(",", ":"))
-
-    # ---------- block map data (whole 12-month period) ----------
-    blocks, bi, mapped = [], {}, 0
-    for x in tx:
-        k = x["key"]
-        if k not in bi and geo.get(k):
+    # ---------- 5. latest-12-month simple explorer ----------
+    window = sorted(df.month.unique())[-12:]
+    w = df[df.month.isin(window)].copy()
+    w["m"] = w.month.map({m: i for i, m in enumerate(window)})
+    wt = sorted(w.town.unique()); wti = {t: i for i, t in enumerate(wt)}
+    ws = sorted(w.street.unique()); wsi = {s: i for i, s in enumerate(ws)}
+    simple = {"generated": sgt.strftime("%Y-%m-%d"), "from": window[0], "to": window[-1], "months": window, "total": int(len(w)),
+              "towns": wt, "types": TYPES, "streets": ws,
+              "monthly": [[wti[t], int(m), int(ty), int(r["size"]), int(r["min"]), round(r.p25), round(r["median"]), round(r.p75), int(r["max"]), round(r.sqm)]
+                          for (t, m, ty), r in agg(w, ["town", "m", "t"], quart=True).iterrows()],
+              "period": [[wti[t], int(ty), int(r["size"]), int(r["min"]), round(r["median"]), int(r["max"]), round(r.sqm)]
+                         for (t, ty), r in agg(w, ["town", "t"]).iterrows()],
+              "street": [[wti[t], int(ty), wsi[s], int(r["size"]), int(r["min"]), round(r["median"]), int(r["max"])]
+                         for (t, ty, s), r in agg(w, ["town", "t", "street"]).iterrows()]}
+    json.dump(simple, open(os.path.join(DATA, "resale-simple.json"), "w"), separators=(",", ":"))
+    blocks, bi = [], {}
+    for k, blk, s, t in w[["key", "block", "street", "town"]].drop_duplicates("key").itertuples(index=False):
+        if geo.get(k):
             lat, lon, pc = geo[k]
             bi[k] = len(blocks)
-            blocks.append([lat, lon, x["block"], si[x["street"]], ti[x["town"]], pc])
-    brow, by = [], []
-    for (k, ty), xs in sorted(group(lambda x: (x["key"], x["type"])).items(), key=lambda kv: (bi.get(kv[0][0], -1), kv[0][1])):
-        if k not in bi:
-            continue
-        n, mn, _, med, _, mx, sqm = stats(xs)
-        brow.append([bi[k], 0, ty, n, med, mn, mx, sqm])
-        mapped += n
-    for k, xs in sorted(group(lambda x: x["key"]).items(), key=lambda kv: bi.get(kv[0], -1)):
-        if k in bi:
-            by.append([bi[k], 0, len(xs), round(median(x["price"] / x["sqm"] for x in xs))])
-    json.dump({"base": 0, "blocks": blocks, "rows": brow, "by": by, "tx_mapped": mapped, "tx_total": len(tx)},
+            blocks.append([lat, lon, blk, wsi[s], wti[t], pc])
+    wm = w[w.key.isin(bi)]
+    brows = [[bi[k], 0, int(ty), int(r["size"]), round(r["median"]), int(r["min"]), int(r["max"]), round(r.sqm)]
+             for (k, ty), r in agg(wm, ["key", "t"]).iterrows()]
+    psm = (wm.price / wm.sqm).groupby(wm.key)
+    by = [[bi[k], 0, int(n), round(v)] for (k, v), n in zip(psm.median().items(), psm.size())]
+    json.dump({"base": 0, "blocks": blocks, "rows": brows, "by": by, "tx_mapped": int(len(wm)), "tx_total": int(len(w))},
               open(os.path.join(DATA, "blocks-simple.json"), "w"), separators=(",", ":"))
-    print(f"Done: {len(towns)} towns, {len(blocks):,} blocks on the map, {mapped:,}/{len(tx):,} transactions mapped")
+    print(f"  simple explorer: {window[0]} to {window[-1]}, {len(w):,} transactions, {len(wm):,} on the map")
+    print("Done.")
 
 
 if __name__ == "__main__":
